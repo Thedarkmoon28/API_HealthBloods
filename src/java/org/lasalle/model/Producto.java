@@ -6,6 +6,7 @@ public class Producto {
   private String item;
   private String nombre;
   private String marca;
+  private String codigoBarras;
   private int diasTrasDescongelar;
   private Integer articulosPorCaja;
   private Integer articulosPorNivel;
@@ -105,5 +106,37 @@ public class Producto {
 
   public void setFechaActualizacion(String fechaActualizacion) {
     this.fechaActualizacion = fechaActualizacion;
+  }
+
+  public Producto(
+      String id,
+      String item,
+      String nombre,
+      String marca,
+      String codigoBarras,
+      int diasTrasDescongelar,
+      Integer articulosPorCaja,
+      Integer articulosPorNivel,
+      boolean activo,
+      String fechaActualizacion) {
+    this(
+        id,
+        item,
+        nombre,
+        marca,
+        diasTrasDescongelar,
+        articulosPorCaja,
+        articulosPorNivel,
+        activo,
+        fechaActualizacion);
+    this.codigoBarras = codigoBarras;
+  }
+
+  public String getCodigoBarras() {
+    return codigoBarras;
+  }
+
+  public void setCodigoBarras(String codigoBarras) {
+    this.codigoBarras = codigoBarras;
   }
 }

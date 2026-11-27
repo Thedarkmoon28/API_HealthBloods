@@ -49,6 +49,26 @@ class PoshIntegrationTest{
   assertEquals(403,send("POST","posh/productos",employee,p).status);
   var created=send("POST","posh/productos",admin,p);assertEquals(201,created.status,created.body.toString());String pid=map(created).get("id").toString();
   assertEquals(409,send("POST","posh/productos",admin,p).status);
+  assertEquals("POSH-852583",map(created).get("codigoBarras"));
+  assertEquals(401,send("GET","posh/productos/codigo-barras/POSH-852583",null,null).status);
+  var scanned=send("GET","posh/productos/codigo-barras/POSH-852583",employee,null);
+  assertEquals(200,scanned.status);assertEquals(pid,map(scanned).get("id"));
+  assertEquals(404,send("GET","posh/productos/codigo-barras/POSH-NOEXISTE",employee,null).status);
+  var duplicate=new HashMap<>(p);duplicate.put("item","PRUEBA-DUPLICADO");duplicate.put("codigoBarras","POSH-852583");
+  assertEquals(409,send("POST","posh/productos",admin,duplicate).status);
+  var numeric=new HashMap<>(p);numeric.put("item","PRUEBA-NUMERICO");numeric.put("codigoBarras","0012345678905");
+  var numericCreated=send("POST","posh/productos",admin,numeric);assertEquals(201,numericCreated.status);
+  String numericId=map(numericCreated).get("id").toString();
+  assertEquals(numericId,map(send("GET","posh/productos/codigo-barras/0012345678905",employee,null)).get("id"));
+  numeric.remove("codigoBarras");numeric.put("nombre","Producto renombrado");
+  assertEquals("0012345678905",map(send("PUT","posh/productos/"+numericId,admin,numeric)).get("codigoBarras"));
+  numeric.put("codigoBarras","POSH-852583");assertEquals(409,send("PUT","posh/productos/"+numericId,admin,numeric).status);
+  numeric.put("codigoBarras","PRUEBA-MODIFICADO");assertEquals(200,send("PUT","posh/productos/"+numericId,admin,numeric).status);
+  assertEquals(404,send("GET","posh/productos/codigo-barras/0012345678905",employee,null).status);
+  assertEquals(200,send("GET","posh/productos/codigo-barras/PRUEBA-MODIFICADO",employee,null).status);
+  assertEquals(200,send("DELETE","posh/productos/"+numericId,admin,null).status);
+  assertEquals(404,send("GET","posh/productos/codigo-barras/PRUEBA-MODIFICADO",employee,null).status);
+
   assertEquals(1,((List<?>)send("GET","posh/productos?q=852583",employee,null).body).size());
   var b=new HashMap<String,Object>(Map.of("id",UUID.randomUUID().toString(),"productoID",pid,"tipoCaptura","CAJAS","cantidad",3,"fechaDescongelacion","2026-11-12"));
   var bad=new HashMap<>(b);bad.put("fechaDescongelacion","2026-02-30");assertEquals(400,send("POST","posh/calculos",employee,bad).status);

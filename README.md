@@ -1,5 +1,8 @@
 # Posh Control API
 
+**Actualización con códigos de barras:** consulta [CODIGOS_BARRAS.md](CODIGOS_BARRAS.md). Para una base existente, ejecuta primero database/05_actualizar_codigos_y_cantidades.sql antes de desplegar esta versión.
+
+
 Adaptación de API_HealthBloods para el proyecto SwiftUI Posh Control.
 Java 21, Jersey 4, Tomcat 11, Maven, MySQL 8 / TiDB.
 La carpeta conserva su nombre por compatibilidad con NetBeans. Las rutas activas son `/api/posh`.
@@ -47,19 +50,9 @@ No se eliminan usuarios/productos con historial: se desactivan.
 
 ### Catálogo inicial
 
-Incluye los 14 productos proporcionados. Solo 5 tienen completas ambas cantidades de empaque:
-672832, 845499, 852583, 1583892 y 1767386. Están activos.
-Los otros 9 permanecen inactivos con NULL en los valores aún no proporcionados, sin inventar cantidades.
-Dos marcas se indican como `Por confirmar` porque no se proporcionaron.
-El administrador puede consultar `GET /productos?incluirInactivos=true`, completar los datos y activarlos.
-No existe una tabla de reportes de datos faltantes.
+Incluye los 14 productos, ahora con todas las cantidades proporcionadas por el usuario y códigos internos POSH-ítem. Todos quedan activos al ejecutar la migración de esta actualización. Los códigos de barras originales del fabricante no se usaron como confirmados. Dos marcas siguen indicadas como Por confirmar porque no se proporcionaron.
 
-Ejemplo para completar un producto (sustituye las cantidades por las reales):
-
-```sql
--- UPDATE productos SET articulos_por_caja=CANTIDAD_REAL,
--- articulos_por_nivel=CANTIDAD_REAL, activo=TRUE WHERE item='7070';
-```
+Para bases existentes usa database/05_actualizar_codigos_y_cantidades.sql. Para nuevas instalaciones utiliza los scripts 01/02 o 03/04 actualizados.
 
 ## 2. Variables de conexión
 
@@ -134,7 +127,7 @@ Render: usa un servicio NUEVO para Posh Control si HealthBloods debe seguir func
 El render.yaml está preparado para Docker y salud `/api/posh/salud`.
 Configura las variables de TiDB y AUTH_SECRET. El Dockerfile ejecuta pruebas unitarias al construir.
 Publicar estos cambios en el mismo repositorio/servicio anterior puede sustituir la API HealthBloods.
-Este trabajo modifica archivos locales; no incluye un despliegue ni cambios en TiDB real.
+Esta actualización de códigos modifica archivos locales; requiere ejecutar la migración en TiDB y desplegar la nueva versión.
 
 ## 5. Probar desde Bruno o SwiftUI
 

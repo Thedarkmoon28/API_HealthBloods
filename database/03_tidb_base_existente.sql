@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
 CREATE TABLE IF NOT EXISTS productos (
  id CHAR(36) PRIMARY KEY, item VARCHAR(30) NOT NULL UNIQUE, nombre VARCHAR(200) NOT NULL,
  marca VARCHAR(120) NOT NULL, dias_tras_descongelar INT NOT NULL,
+ codigo_barras VARCHAR(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL,
+ UNIQUE KEY uq_productos_codigo_barras(codigo_barras),
  articulos_por_caja INT NULL, articulos_por_nivel INT NULL, activo BOOLEAN NOT NULL DEFAULT TRUE,
  fecha_actualizacion TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)
 ) ENGINE=InnoDB;

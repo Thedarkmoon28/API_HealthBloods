@@ -26,6 +26,13 @@ public class RestProductos extends RestBase {
     return new ProductoController(usuario()).getProducto(id);
   }
 
+  @GET
+  @Path("codigo-barras/{codigo}")
+  public Producto getProductoPorCodigoBarras(@PathParam("codigo") String codigo)
+      throws SQLException {
+    return new ProductoController(usuario()).getProductoPorCodigoBarras(codigo);
+  }
+
   @POST
   public Response insertarProducto(Map<String, Object> datos) throws SQLException {
     return resultado(new ProductoController(usuario()).insertarProducto(datos));

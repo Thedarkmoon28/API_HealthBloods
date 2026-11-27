@@ -40,8 +40,8 @@ public abstract class ControladorBase {
   }
 
   protected static final String PRODUCT =
-      "SELECT id,item,nombre,marca,dias_tras_descongelar AS diasTrasDescongelar,articulos_por_caja"
-          + " AS articulosPorCaja,articulos_por_nivel AS"
+      "SELECT id,item,nombre,marca,codigo_barras AS codigoBarras,dias_tras_descongelar AS"
+          + " diasTrasDescongelar,articulos_por_caja AS articulosPorCaja,articulos_por_nivel AS"
           + " articulosPorNivel,activo,fecha_actualizacion AS fechaActualizacion FROM productos";
   protected static final String USER =
       "SELECT id,nombre,correo,rol,activo,fecha_creacion AS fechaCreacion,fecha_actualizacion AS"

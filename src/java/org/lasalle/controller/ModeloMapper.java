@@ -55,6 +55,7 @@ public final class ModeloMapper {
     modelo.setItem(texto(fila.get("item")));
     modelo.setNombre(texto(fila.get("nombre")));
     modelo.setMarca(texto(fila.get("marca")));
+    modelo.setCodigoBarras(texto(fila.get("codigoBarras")));
     modelo.setDiasTrasDescongelar(entero(fila.get("diasTrasDescongelar")));
     modelo.setArticulosPorCaja(enteroOpcional(fila.get("articulosPorCaja")));
     modelo.setArticulosPorNivel(enteroOpcional(fila.get("articulosPorNivel")));

@@ -1,0 +1,13 @@
+meta {
+  name: Buscar por código de barras
+  type: http
+  seq: 12
+}
+get {
+  url: {{baseUrl}}/productos/codigo-barras/POSH-852583
+  body: none
+  auth: bearer
+}
+auth:bearer {
+  token: {{token}}
+}
